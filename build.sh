@@ -8,6 +8,7 @@ cat > "$app/Contents/Info.plist" <<'PLIST'
 <plist version="1.0"><dict>
 <key>CFBundleExecutable</key><string>Jarvis</string>
 <key>CFBundleIdentifier</key><string>local.chenglongye.jarvis</string>
+<key>CFBundleIconFile</key><string>Jarvis.icns</string>
 <key>CFBundlePackageType</key><string>APPL</string>
 <key>NSMicrophoneUsageDescription</key><string>仅在你点语音后收听中文指令。</string>
 <key>NSSpeechRecognitionUsageDescription</key><string>使用本机普通话识别将语音转成可编辑的指令。</string>
@@ -25,4 +26,6 @@ if [[ -x .local/llama-b13418/llama-completion ]]; then
     cp -c .local/model.gguf "$resources/" || cp .local/model.gguf "$resources/"
     cp -P .local/llama-b13418/{llama-completion,*.dylib,LICENSE} "$resources/llama-b13418/"
 fi
+mkdir -p "$app/Contents/Resources"
+cp Jarvis.icns Qwen-LICENSE.txt "$app/Contents/Resources/"
 codesign --force --sign - "$app"
